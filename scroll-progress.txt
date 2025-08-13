@@ -1,0 +1,3 @@
+// check scroll progress of website in percentage
+
+javascript:(function(){let exists;if((exists=document.querySelector(".progress-bar-bookmarklet"))){exists.remove();return;}let div=document.createElement("div");div.classList.add("progress-bar-bookmarklet");document.body.append(div);div.style.cssText="position:fixed; top:20px; right:20px; background:#00000069;%20color:white;%20z-index:999999999999999;%20width:fit-content;%20padding:8px%2010px;";const%20update=()=>{let%20data=(((document.body.offsetHeight-window.innerHeight)-(window.scrollY))/(document.body.offsetHeight-window.innerHeight))*100;div.innerHTML=`<div>Completed</div><div%20style="text-align:center;">${String(100-data).slice(0,5)}%</div>`};update();window.addEventListener("scroll",update);})();
